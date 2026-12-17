@@ -1,0 +1,13 @@
+{% extends "base.html" %}
+{% block title %}{{ product.name }} — DIGO SALE{% endblock %}
+{% block content %}
+<div class="breadcrumb"><a href="{{ url_for('index') }}">Do‘kon</a> / {{ product.name }}</div>
+<section class="detail-layout">
+  <div class="detail-visual"><span>{{ product.emoji }}</span><small>{{ product.id }}</small></div>
+  <div class="detail-copy"><div class="eyebrow">{{ product.category }}</div><h1>{{ product.name }}</h1><p>{{ product.description }}</p>
+    <div class="detail-price">{{ "{:,.0f}".format(product.price).replace(",", " ") }} so‘m</div>
+    <form method="post" action="{{ url_for('add_to_cart', product_id=product.id) }}"><button class="button" type="submit">Savatchaga qo‘shish <b>＋</b></button></form>
+    <p class="muted small">Buyurtma berish uchun mahsulotni savatchaga qo‘shing.</p>
+  </div>
+</section>
+{% endblock %}

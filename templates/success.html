@@ -1,0 +1,5 @@
+{% extends "base.html" %}
+{% block title %}Buyurtma qabul qilindi — DIGO SALE{% endblock %}
+{% block content %}
+<div class="empty success-page"><div class="success-check">✓</div><div class="eyebrow">MUVAFFAQIYATLI</div><h1>Rahmat, {{ customer }}!</h1><p>Buyurtmangiz bazaga saqlandi. Jami: <b>{{ "{:,.0f}".format(total).replace(",", " ") }} so‘m</b>.</p><a class="button" href="{{ url_for('index') }}">Do‘konga qaytish</a></div>
+{% endblock %}

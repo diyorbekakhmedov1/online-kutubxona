@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="uz">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}DIGO SALE{% endblock %}</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="{{ url_for('index') }}"><span class="brand-mark">D</span> DIGO <b>SALE</b></a>
+  <nav>
+    <a href="{{ url_for('index') }}">Do‘kon</a>
+    <a href="{{ url_for('about') }}">Biz haqimizda</a>
+    <a class="cart-link" href="{{ url_for('cart') }}">Savatcha <span>{{ cart_count }}</span></a>
+  </nav>
+</header>
+<main class="container">
+  {% with messages = get_flashed_messages(with_categories=true) %}
+    {% if messages %}
+      {% for category, message in messages %}
+        <div class="flash {{ category }}">{{ message }}</div>
+      {% endfor %}
+    {% endif %}
+  {% endwith %}
+  {% block content %}{% endblock %}
+</main>
+<footer><span>© 2026 DIGO SALE</span><span>Texnologiya olamiga xush kelibsiz.</span></footer>
+</body>
+</html>

@@ -1,0 +1,17 @@
+{% extends "base.html" %}
+{% block title %}Buyurtma — DIGO SALE{% endblock %}
+{% block content %}
+<div class="page-heading"><div class="eyebrow">OXIRGI QADAM</div><h1>Buyurtma berish</h1></div>
+<div class="checkout-layout">
+<form class="checkout-form" method="post">
+  <label>Ism-familiya<input name="customer" placeholder="Masalan, Diyorbek Akhmedov" required></label>
+  <label>Telefon raqam<input name="phone" placeholder="+998 90 123 45 67" required></label>
+  <label>Yetkazib berish manzili<textarea name="address" rows="3" placeholder="Viloyat, tuman, ko‘cha..." required></textarea></label>
+  <button class="button" type="submit">Buyurtmani tasdiqlash →</button>
+</form>
+<aside class="order-summary"><h3>Buyurtma xulosasi</h3>
+{% for item in items %}<div class="summary-line"><span>{{ item.product.name }} × {{ item.qty }}</span><b>{{ "{:,.0f}".format(item.subtotal).replace(",", " ") }}</b></div>{% endfor %}
+<div class="summary-total"><span>Jami</span><strong>{{ "{:,.0f}".format(total).replace(",", " ") }} so‘m</strong></div>
+<p class="muted small">Bu demo loyiha. To‘lov tizimi va real yetkazib berish ulanmagan.</p></aside>
+</div>
+{% endblock %}

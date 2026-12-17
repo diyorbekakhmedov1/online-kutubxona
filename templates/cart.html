@@ -1,0 +1,24 @@
+{% extends "base.html" %}
+{% block title %}Savatcha — DIGO SALE{% endblock %}
+{% block content %}
+<div class="page-heading"><div class="eyebrow">SIZNING TANLOVINGIZ</div><h1>Savatcha</h1></div>
+{% if items %}
+<form method="post" action="{{ url_for('update_cart') }}">
+  <div class="cart-list">
+  {% for item in items %}
+    <div class="cart-row">
+      <div class="mini-visual">{{ item.product.emoji }}</div>
+      <div class="cart-product"><b>{{ item.product.name }}</b><span>{{ "{:,.0f}".format(item.product.price).replace(",", " ") }} so‘m</span></div>
+      <label class="qty">Soni <input type="number" min="0" max="99" name="{{ item.product.id }}" value="{{ item.qty }}"></label>
+      <strong>{{ "{:,.0f}".format(item.subtotal).replace(",", " ") }} so‘m</strong>
+      <button class="remove" type="submit" formaction="{{ url_for('remove_from_cart', product_id=item.product.id) }}" formmethod="post">×</button>
+    </div>
+  {% endfor %}
+  </div>
+  <div class="cart-actions"><button class="button outline" type="submit">Savatchani yangilash</button></div>
+</form>
+<div class="total-panel"><span>Jami summa</span><strong>{{ "{:,.0f}".format(total).replace(",", " ") }} so‘m</strong><a class="button" href="{{ url_for('checkout') }}">Buyurtma berish →</a></div>
+{% else %}
+<div class="empty"><div class="empty-icon">🛒</div><h2>Savatchangiz hozircha bo‘sh</h2><p>Yoqtirgan mahsulotlaringizni savatchaga qo‘shing.</p><a class="button" href="{{ url_for('index') }}">Xaridni boshlash</a></div>
+{% endif %}
+{% endblock %}

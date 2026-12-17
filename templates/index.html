@@ -1,0 +1,43 @@
+{% extends "base.html" %}
+{% block title %}DIGO SALE — Online store{% endblock %}
+{% block content %}
+<section class="hero">
+  <div class="hero-copy">
+    <div class="eyebrow">YANGI AVLOD TEXNOLOGIYALARI</div>
+    <h1>Texnologiya<br><span>bir qadam</span> yaqin.</h1>
+    <p>Kompyuter aksessuarlari va kundalik gadjetlarni DIGO SALE’dan toping.</p>
+    <a class="button light" href="#products">Mahsulotlarni ko‘rish <b>↘</b></a>
+  </div>
+  <div class="hero-art"><div class="orbit orbit-one"></div><div class="orbit orbit-two"></div><div class="hero-device">D<span>•</span></div><div class="hero-tag">SMART<br>CHOICE / 01</div></div>
+</section>
+<section class="section-head" id="products">
+  <div><div class="eyebrow">BIZNING TANLOV</div><h2>Ommabop mahsulotlar</h2></div>
+  <span class="muted">{{ products|length }} ta mahsulot</span>
+</section>
+<form class="filters" method="get">
+  <input name="q" value="{{ q }}" placeholder="Mahsulot qidirish...">
+  <select name="category">
+    <option value="">Barcha kategoriyalar</option>
+    {% for c in categories %}<option value="{{ c }}" {% if selected_category == c %}selected{% endif %}>{{ c }}</option>{% endfor %}
+  </select>
+  <button class="button" type="submit">Qidirish</button>
+  {% if q or selected_category %}<a class="clear" href="{{ url_for('index') }}">Tozalash</a>{% endif %}
+</form>
+<div class="product-grid">
+{% for p in products %}
+  <article class="product-card">
+    <a class="product-visual" href="{{ url_for('product_detail', product_id=p.id) }}"><span class="product-emoji">{{ p.emoji }}</span><span class="visual-code">{{ p.id }}</span></a>
+    <div class="product-info">
+      <div class="category">{{ p.category }}</div>
+      <a class="product-name" href="{{ url_for('product_detail', product_id=p.id) }}">{{ p.name }}</a>
+      <p>{{ p.description }}</p>
+      <div class="product-bottom"><strong>{{ "{:,.0f}".format(p.price).replace(",", " ") }} so‘m</strong>
+        <form method="post" action="{{ url_for('add_to_cart', product_id=p.id) }}"><button class="add-button" title="Savatchaga qo‘shish">+</button></form>
+      </div>
+    </div>
+  </article>
+{% else %}
+  <div class="empty wide">Hech narsa topilmadi. Boshqa so‘z bilan qidirib ko‘ring.</div>
+{% endfor %}
+</div>
+{% endblock %}
